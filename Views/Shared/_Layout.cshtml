@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" name="viewport">
+    <title>Components &rsaquo; Buttons &mdash; Stisla</title>
+
+    <link rel="stylesheet" href="~/modules/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/modules/ionicons/css/ionicons.min.css">
+    <link rel="stylesheet" href="~/modules/fontawesome/web-fonts-with-css/css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="~/modules/summernote/summernote-lite.css">
+    
+    <link rel="stylesheet" href="~/css/demo.css">
+    <link rel="stylesheet" href="~/css/style.css">
+    <link rel="stylesheet" href="~/css/custom.css">
+    <style>
+        .main-navbar { overflow: visible !important; z-index: 2000; }
+        .navbar .dropdown-menu { z-index: 2000; right: 0; left: auto; }
+        .dropdown .dropdown-menu { display: none; }
+        .dropdown .dropdown-menu.show { display: block; }
+    </style>
+
+    <!--icons-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <div id="app">
+        <div class="main-wrapper">
+            <div class="navbar-bg " style="background-color: #de6813"></div>
+            <nav class="navbar navbar-expand-lg main-navbar" style=" background-color: #de6813">
+                @if (User?.Identity?.IsAuthenticated == true) {
+                <form class="form-inline mr-auto">
+                    <ul class="navbar-nav mr-3">
+                        <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg"><img src="~/img/icons8-menu.png" width="34" height="34" /></a></li>
+                        <li><a href="#" data-toggle="search" class="nav-link nav-link-lg d-sm-none"><i class="ion ion-search"></i></a></li>
+                    </ul>
+                    <div class="search-element">
+                        <input class="form-control" type="search" placeholder="Chercher" aria-label="Search">
+                        <button class="btn" type="submit"><i class="ion ion-search"></i></button>
+                    </div>
+                </form>
+                }
+                @if (User?.Identity?.IsAuthenticated == true) {
+                <ul class="navbar-nav navbar-right">
+                    <li class="dropdown dropdown-list-toggle">
+                        <a href="#" data-toggle="dropdown" class="nav-link notification-toggle nav-link-lg beep"><i class="ion ion-ios-bell-outline"></i></a>
+                        <div class="dropdown-menu dropdown-list dropdown-menu-right">
+                            <div class="dropdown-header">
+                                Notifications
+                                <div class="float-right">
+                                    <a href="#">View All</a>
+                                </div>
+                            </div>
+                            <div class="dropdown-list-content">
+                                <a href="#" class="dropdown-item dropdown-item-unread">
+                                    <img alt="image" src="~/img/avatar/avatar-1.jpeg" class="rounded-circle dropdown-item-img">
+                                    <div class="dropdown-item-desc">
+                                        <b>Kusnaedi</b> has moved task <b>Fix bug header</b> to <b>Done</b>
+                                        <div class="time">10 Hours Ago</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-item dropdown-item-unread">
+                                    <img alt="image" src="text-success/img/avatar/avatar-2.jpeg" class="rounded-circle dropdown-item-img">
+                                    <div class="dropdown-item-desc">
+                                        <b>Ujang Maman</b> has moved task <b>Fix bug footer</b> to <b>Progress</b>
+                                        <div class="time">12 Hours Ago</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <img alt="image" src="~/img/avatar/avatar-3.jpeg" class="rounded-circle dropdown-item-img">
+                                    <div class="dropdown-item-desc">
+                                        <b>Agung Ardiansyah</b> has moved task <b>Fix bug sidebar</b> to <b>Done</b>
+                                        <div class="time">12 Hours Ago</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <img alt="image" src="~/img/avatar/avatar-4.jpeg" class="rounded-circle dropdown-item-img">
+                                    <div class="dropdown-item-desc">
+                                        <b>Ardian Rahardiansyah</b> has moved task <b>Fix bug navbar</b> to <b>Done</b>
+                                        <div class="time">16 Hours Ago</div>
+                                    </div>
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <img alt="image" src="~/img/avatar/avatar-5.jpeg" class="rounded-circle dropdown-item-img">
+                                    <div class="dropdown-item-desc">
+                                        <b>Alfa Zulkarnain</b> has moved task <b>Add logo</b> to <b>Done</b>
+                                        <div class="time">Yesterday</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="dropdown dropdown-list-toggle">
+                        <a href="#" data-toggle="dropdown" data-bs-toggle="dropdown" class="nav-link dropdown-toggle nav-link-lg" onclick="var item=this.closest('.dropdown'); var m=item?item.querySelector('.dropdown-menu'):null; if(m){ item.classList.toggle('show'); m.classList.toggle('show'); m.style.display = m.classList.contains('show') ? 'block' : 'none'; } return false;">
+                            <i class="ion ion-android-person d-lg-none"></i>
+                            <div class="d-sm-none d-lg-inline-block">Hello, @User.Identity.Name</div>
+                        </a>
+                        <div class="dropdown-menu dropdown-list dropdown-menu-right">
+                            <a href="profile.html" class="dropdown-item has-icon">
+                                <i class="ion ion-android-person"></i> Profile
+                            </a>
+                            <a asp-controller="Account" asp-action="Logout" class="dropdown-item has-icon">
+                                <i class="ion ion-log-out"></i> Déconnexion
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                }
+            </nav>
+            <div class="main-sidebar rounded">
+                <aside id="sidebar-wrapper">
+                    <div class="sidebar-brand ">
+                        <img src="~/img/logo_transparent.png" width="300" style=" margin-left:-30px;margin-top:-10px" />
+                    </div>
+                    <div class="sidebar-user mt-4">
+                        <div class="sidebar-user-picture">
+
+                        </div>
+                        <div class="sidebar-user-details">
+
+                        </div>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li style="background-color: #de6813">
+                            <a asp-controller="Home" asp-action="Index" class="text-light"><i class="ion ion-speedometer"></i><span>Tableau de bord</span></a>
+                        </li>
+
+                        <li class="menu-header " style="color:#756969">Components</li>
+                        <li>
+                            <a href="#" class="has-dropdown text-dark"><i class="ion ion-ios-albums-outline"></i><span>ML FeE400-1</span></a>
+                            <ul class="menu-dropdown ">
+                                <li><a asp-controller="Masse_Lineique_I" asp-action="Index" class="text-dark"><i class="ion ion-ios-circle-outline"></i> M-L FeE400-1 V-I</a></li>
+                                <li><a asp-controller="Masse_Lineique_II" asp-action="Index" class="text-dark"><i class="ion ion-ios-circle-outline"></i> M-L FeE400-1 V-II</a></li>
+                                <li><a asp-controller="H_V" asp-action="Index" class="text-dark"><i class="ion ion-ios-circle-outline"></i> HAUTEUR DES VERREAUX</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" class="has-dropdown text-dark"><i class="ion ion-ios-albums-outline"></i><span>ML FeE500-3</span></a>
+                            <ul class="menu-dropdown">
+                                <li><a href="ion-icons.html" class="text-dark"><i class="ion ion-ios-circle-outline"></i> M-L FeE500-3 V-I</a></li>
+                                <li><a class="text-dark"><i class="ion ion-ios-circle-outline"></i>M-L FeE500-3 V-II</a></li>
+                                <li><a class="text-dark"><i class="ion ion-ios-circle-outline"></i>HAUTEUR DES VERREAUX</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" class="has-dropdown text-dark"><i class="ion ion-ios-albums-outline"></i><span>C & F</span></a>
+                            <ul class="menu-dropdown">
+                                <li><a asp-controller="COURONNES" asp-action="Index" class="text-dark"><i class="ion ion-ios-circle-outline"></i> COURONNES</a></li>
+                                <li><a asp-controller="FARDEAUX" asp-action="Index" class="text-dark"><i class="ion ion-ios-circle-outline"></i> FARDEAUX</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a href="#" class="has-dropdown text-dark"><i class="ion ion-ios-albums-outline"></i><span>CLN ACTIVITE</span></a>
+                            <ul class="menu-dropdown">
+                                <li><a href="ion-icons.html" class="text-dark"><i class="ion ion-ios-circle-outline"></i> M-L FeE500-3 V-I</a></li>
+                                <li><a class="text-dark"><i class="ion ion-ios-circle-outline"></i>M-L FeE500-3 V-II</a></li>
+                                <li><a class="text-dark"><i class="ion ion-ios-circle-outline"></i>HAUTEUR DES VERREAUX</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#" class="has-dropdown text-dark"><i class="ion ion-ios-albums-outline"></i><span>EXP Déroulage</span></a>
+                            <ul class="menu-dropdown">
+                                <li><a href="ion-icons.html" class="text-dark"><i class="ion ion-ios-circle-outline"></i> M-L FeE500-3 V-I</a></li>
+                                <li><a class="text-dark"><i class="ion ion-ios-circle-outline"></i>M-L FeE500-3 V-II</a></li>
+                                <li><a class="text-dark"><i class="ion ion-ios-circle-outline"></i>HAUTEUR DES VERREAUX</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="chartjs.html" class="text-dark"><i class="ion ion-ios-albums-outline"></i><span>billettes</span></a>
+                        </li>
+                        <li>
+                            <a href="chartjs.html" class="text-dark"><i class="ion ion-ios-albums-outline"></"></i><span>Sécurité</span></a>
+                        </li>
+
+
+
+
+                        <li>
+                            <a href="chartjs.html" class="text-dark"><i class="ion ion-ios-albums-outline"></"></i><span>Visite GariMétal</span></a>
+                        </li>
+
+
+                    </ul>
+
+                </aside>
+            </div>
+            <div class="main-content">
+
+                @RenderBody()
+
+            </div>
+            <footer class="main-footer">
+                <div class="footer-left">
+                    Copyright &copy; 2021 <div class="bullet"></div> Design By <a href="https://multinity.com/">ABDELMOUMEN Amine</a>
+                </div>
+                <div class="footer-right"></div>
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/modules/jquery.min.js"></script>
+    <script src="~/modules/popper.js"></script>
+    <script src="~/modules/tooltip.js"></script>
+    <script src="~/modules/bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/modules/nicescroll/jquery.nicescroll.min.js"></script>
+    <script src="~/modules/scroll-up-bar/dist/scroll-up-bar.min.js"></script>
+    <script src="~/js/sa-functions.js"></script>
+    
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+
+
+   
+
+    <script>
+        var ctx = document.getElementById("myChart");
+        var myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [1500, 1600, 1700, 1750, 1800, 1850, 1900, 1950, 1999, 2050],
+                datasets: [{
+                    data: [86, 114, 106, 106, 107, 111, 133, 221, 783, 2478],
+                    label: "N-ench",
+                    borderColor: "#3e95cd",
+                    fill: false
+                }, {
+                    data: [282, 350, 411, 502, 635, 809, 947, 1402, 3700, 5267],
+                    label: "Reduction",
+                    borderColor: "#8e5ea2",
+                    fill: false
+                }, {
+                    data: [168, 170, 178, 190, 203, 276, 408, 547, 675, 734],
+                    label: "Min",
+                    borderColor: "#3cba9f",
+                    fill: false
+                }, {
+                    data: [40, 20, 10, 16, 24, 38, 74, 167, 508, 784],
+                        label: "Cibl",
+                    borderColor: "#e8c3b9",
+                    fill: false
+                }, {
+                    data: [6, 3, 2, 2, 7, 26, 82, 172, 312, 433],
+                    label: "Max",
+                    borderColor: "#c45850",
+                    fill: false
+                }
+                    
+                ]
+            },
+            options: {
+                title: {
+                    display: true,
+                    text: 'World population per region (in millions)'
+                }
+            }
+        });
+    </script>
+    <script src="~/js/scripts.js"></script>
+    <script src="~/js/custom.js"></script>
+    <script>
+        // Fallback si le JS Bootstrap ne gère pas le dropdown
+        document.addEventListener('click', function (e) {
+            var toggle = e.target.closest('.dropdown-toggle');
+            if (toggle) {
+                e.preventDefault();
+                var menu = toggle.parentElement.querySelector('.dropdown-menu');
+                if (menu) { menu.classList.toggle('show'); }
+            } else {
+                // fermer si clic ailleurs
+                document.querySelectorAll('.dropdown-menu.show').forEach(function (m) { m.classList.remove('show'); });
+            }
+        });
+    </script>
+    <script src="~/js/demo.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
